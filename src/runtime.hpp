@@ -268,7 +268,7 @@ struct Runtime {
         return 0;
     }
     bool start() {
-        settings=settingsFor(hook.dll);
+        settings=settingsFor();
         gps.base=reinterpret_cast<Addr>(hook.image());
         if (!hook.supported(gps.base)) return false;
         if (!settings.enabled || (!settings.turns && !settings.destination) || settings.opacity<=0) {
@@ -279,7 +279,7 @@ struct Runtime {
         manual=hook.nearest(settings.waypoint,0x50eebe42);
         story=hook.nearest(settings.mission,0x2601bee4);
         char text[144];
-        std::snprintf(text,sizeof(text),"RouteGuide 1.0: native markers on foot and in driven vehicles, opacity %.0f%%.",
+        std::snprintf(text,sizeof(text),"RouteGuide 1.0.1: native markers on foot and in driven vehicles, opacity %.0f%%.",
                       settings.opacity*100);
         hook.log(text);
         return true;

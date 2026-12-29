@@ -1,6 +1,6 @@
 # RouteGuide · Flèches GPS et points de passage pour GTA VI
 
-[**Télécharger la v1.0 (ZIP)**](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide-1.0-VODKA.zip) · [ASI seule](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide.asi) · [RouteGuide.ini](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide.ini) · [Notes de version](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/tag/v1.0)
+[**Télécharger la v1.0.1 (ZIP)**](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide-1.0.1-VODKA.zip) · [ASI seule](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide.asi) · [RouteGuide.ini](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide.ini) · [Notes de version](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/tag/v1.0.1)
 
 [English](../README.md) · [Deutsch](Deutsch.md) · [Réglages](#réglages)
 
@@ -8,12 +8,15 @@
 
 ## Installation
 
-Pour le **mode Histoire de GTA VI 1.0.2.1** sous Windows x64, build **1794606036**, avec **VODKA** et **ViceHook**. La version de référence de ViceHook est la 0.3.4. RouteGuide vérifie la version du jeu au démarrage. Mode solo uniquement.
+**GTA VI en mode Histoire 1.0.2.1** sous Windows x64 (build 1794606036). Mode solo uniquement. Utilisez une seule version de ViceHook.
 
-1. Fermez le jeu et décompressez **RouteGuide-1.0-VODKA.zip**.
-2. Copiez `RouteGuide.asi` et `RouteGuide.ini` dans le dossier `mods` de VODKA, à côté de `ViceHook.dll`. Activez les mods natifs et ViceHook dans votre profil.
-3. Pour éviter les doublons avec **DriveHUD**, désactivez **Route in world**. Vous pouvez garder le compteur de vitesse et **Route in HUD**. Avec **x3GPS**, réglez `arrows=0` dans la section `[x3gps]` de `x3gps.ini`.
-4. Lancez le mode Histoire. Pour un premier essai, placez un point de passage à quelques rues de vous, après un carrefour où il faut tourner.
+1. Fermez le jeu et décompressez le ZIP.
+2. Copiez `RouteGuide.asi` et `RouteGuide.ini` dans **un seul** dossier.
+   - **VISE avec son interface ViceHook** — utilisez `plugins` à côté de l’exécutable, y compris sur VODKA Continued avec VISE. Sur LarpMoreBetter, il s’agit généralement de `bin\plugins`.
+   - **ViceHook autonome** sur VODKA, larp ou un autre environnement compatible — activez les mods natifs et utilisez le dossier `mods` actif contenant `ViceHook.dll`.
+3. Conservez votre fichier INI lors des mises à jour. Relancez le jeu en mode Histoire. Placez un point de passage après un virage. En cas de flèches en double, désactivez « Route in world » dans DriveHUD ou choisissez `arrows=0` dans x3gps.ini.
+
+**Erreur 1114 ou 126 ?** Vérifiez que le chargeur fournit ViceHook et qu’il existe une seule copie de ce fichier ASI. Après redémarrage, consultez `Vise.log` pour VISE ou `ViceHook.log` pour ViceHook autonome.
 
 Pour garder vos réglages lors d’une mise à jour, remplacez seulement le fichier ASI. Il est identique dans les deux téléchargements. En l’absence du fichier INI, RouteGuide utilise ses réglages par défaut sans créer de fichier.
 
@@ -34,13 +37,13 @@ Les flèches du second virage sont plus discrètes que celles du premier. La por
 
 ## Réglages
 
-Fermez le jeu et faites une copie de `mods\RouteGuide.ini`. Modifiez les valeurs après `=` dans la section `[RouteGuide]`, enregistrez le fichier et relancez le jeu. Les commentaires en anglais de [RouteGuide.ini](../src/RouteGuide.ini) expliquent les 13 réglages, leurs valeurs par défaut et les plages autorisées. Le tableau final propose deux exemples pour rendre les repères plus discrets ou plus visibles.
+Fermez le jeu et faites une copie de `RouteGuide.ini`. Modifiez les valeurs après `=` dans la section `[RouteGuide]`, enregistrez le fichier et relancez le jeu. Les commentaires en anglais de [RouteGuide.ini](../src/RouteGuide.ini) expliquent les 13 réglages, leurs valeurs par défaut et les plages autorisées. Le tableau final propose deux exemples pour rendre les repères plus discrets ou plus visibles.
 
 Avec `ArrowSizePercent=75` et `BeaconWidthPercent=60`, les flèches sont plus petites et la balise plus fine. `ShowSecondTurn=0` affiche uniquement le prochain virage. Pour choisir vos couleurs, réglez `UseMapColor=0` et indiquez six chiffres hexadécimaux sans `#` pour `WaypointColor` et `MissionColor`. Le jeu sélectionne la teinte disponible la plus proche.
 
 ## Dépannage
 
-- Après avoir chargé une sauvegarde, recherchez `RouteGuide 1.0` et `native race chevron and cylinder available` dans `mods\ViceHook.log`. À pied, avec les réglages par défaut et un point personnel à au moins 30 m, vous devriez voir `foot, goal=created (1), native arrows=0`.
+- Après avoir chargé une sauvegarde, recherchez `RouteGuide 1.0.1` et `native race chevron and cylinder available` dans `Vise.log` ou `ViceHook.log`. À pied, avec les réglages par défaut et un point personnel à au moins 30 m, vous devriez voir `foot, goal=created (1), native arrows=0`.
 - Sans données routières utilisables, les flèches peuvent manquer. Si le GPS fournit peu de points, une courbe peut être signalée comme un virage. Les obstacles et le nombre de marqueurs disponibles limitent l’affichage. Des objets chargés tardivement peuvent masquer les flèches. Au loin, la balise peut apparaître devant le décor.
 - **Désinstallation** – Fermez le jeu et retirez uniquement `RouteGuide.asi` et `RouteGuide.ini`. Rétablissez si nécessaire les réglages des autres mods de navigation.
 

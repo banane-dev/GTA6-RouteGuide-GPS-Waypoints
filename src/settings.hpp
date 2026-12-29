@@ -1,5 +1,6 @@
 #pragma once
 #include "windows.hpp"
+#include "mod_host.hpp"
 #include "route.hpp"
 #include <cwchar>
 #include <iterator>
@@ -37,14 +38,8 @@ inline Settings readSettings(const wchar_t* file) {
     return cfg;
 }
 
-inline Settings settingsFor(HMODULE hook) {
-    // ViceHook may actually load the ASI from a temporary copy. Its own
-    // loaded DLL is in the real mods folder, next to the user's INI.
-    wchar_t file[1024]{};
-    DWORD n = GetModuleFileNameW(hook,file,static_cast<DWORD>(std::size(file)));
-    if (!n || n>=std::size(file)) return {};
-    auto* name = std::wcsrchr(file,L'\\');
-    if (!name || wcscpy_s(name+1,std::size(file)-static_cast<size_t>(name+1-file),L"RouteGuide.ini")) return {};
-    return readSettings(file);
+inline Settings settingsFor() {
+    const auto file=modhost::ini(L"RouteGuide");
+    return file.empty() ? Settings{} : readSettings(file.c_str());
 }
 } // namespace guide

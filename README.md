@@ -1,8 +1,8 @@
 # RouteGuide · GTA VI In-World GPS & Waypoints
 
-[**Download v1.0 (ZIP)**](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide-1.0-VODKA.zip) · [ASI only](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide.asi) · [RouteGuide.ini](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide.ini) · [Release notes](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/tag/v1.0)
+[**Download v1.0.1 (ZIP)**](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide-1.0.1-VODKA.zip) · [ASI only](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide.asi) · [RouteGuide.ini](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide.ini) · [Release notes](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/tag/v1.0.1)
 
-[Install v1.0](#install-v10) · [In-game screenshots](#in-game-screenshots) · [Settings](#settings) · [Deutsch](docs/Deutsch.md) · [Français](docs/Francais.md)
+[Install v1.0.1](#install-v101) · [In-game screenshots](#in-game-screenshots) · [Settings](#settings) · [Deutsch](docs/Deutsch.md) · [Français](docs/Francais.md)
 
 ![Turn arrows at an intersection and the waypoint beacon in Stockyard](assets/RouteGuide-Cover.jpg)
 
@@ -26,14 +26,17 @@ You can show just one turn, change the marker colors or keep your waypoint when 
 
 These are gameplay captures. RouteGuide adds the in-world chevrons and column. The minimap, distance labels, turn panel and speedometer are separate HUD elements.
 
-## Install v1.0
+## Install v1.0.1
 
-You need **GTA VI Story Mode 1.0.2.1** on Windows x64, build **1794606036**, with **VODKA** and **ViceHook**. The reference setup uses ViceHook 0.3.4. RouteGuide checks the game build at startup.
+**GTA VI Story Mode 1.0.2.1** on Windows x64 (build 1794606036). Single-player only. Use one ViceHook provider.
 
-1. Close the game. Extract **RouteGuide-1.0-VODKA.zip**. Use the release package for installation. The source archives are for developers.
-2. Copy **`RouteGuide.asi`** and **`RouteGuide.ini`** directly into VODKA’s `mods` folder beside `ViceHook.dll`. Keep your existing loader. Enable native mods and ViceHook in your profile.
-3. If you also use **DriveHUD**, turn off **Route in world**. Its speedometer and **Route in HUD** can stay on. For **x3GPS**, set `arrows=0` under `[x3gps]` in `x3gps.ini`. This avoids duplicate road markers.
-4. Launch Story Mode. Try a waypoint a few blocks away, on the far side of a turn. Look for arrows at the junction, then walk toward the beacon.
+1. Close the game and extract the ZIP.
+2. Copy `RouteGuide.asi` and `RouteGuide.ini` together into **one** folder.
+   - **VISE with its ViceHook bridge** — use `plugins` beside the runner EXE. This includes VODKA Continued with VISE. LarpMoreBetter usually uses `bin\plugins`.
+   - **Standalone ViceHook** on VODKA, larp or another compatible runner — enable native mods and use the active `mods` folder containing `ViceHook.dll`.
+3. Keep your existing INI when updating. Restart the game and load Story Mode. Set a waypoint beyond a turn. Disable “Route in world” in DriveHUD or set `arrows=0` in x3gps.ini if arrows appear twice.
+
+**Load error 1114 or 126?** Check that the selected loader provides ViceHook and that there is only one copy of this ASI. Check `Vise.log` for VISE or `ViceHook.log` for standalone ViceHook after restarting.
 
 **Already configured?** Replace just `RouteGuide.asi` to keep your settings. Older INIs still work. Missing keys use the defaults. The standalone ASI is identical to the one in the ZIP and runs without creating an INI.
 
@@ -54,13 +57,13 @@ You need **GTA VI Story Mode 1.0.2.1** on Windows x64, build **1794606036**, wit
 
 ## Settings
 
-Close the game and back up `mods\RouteGuide.ini`. Edit the values after `=` in the existing `[RouteGuide]` section, save the file and restart the game. Keep one entry per setting. The [supplied INI](src/RouteGuide.ini) lists the defaults, allowed ranges and examples in English. Its last section compares subtle and high-visibility settings.
+Close the game and back up `RouteGuide.ini`. Edit the values after `=` in the existing `[RouteGuide]` section, save the file and restart the game. Keep one entry per setting. The [supplied INI](src/RouteGuide.ini) lists the defaults, allowed ranges and examples in English. Its last section compares subtle and high-visibility settings.
 
 For **smaller arrows and a slimmer column**, try `ArrowSizePercent=75` and `BeaconWidthPercent=60`. For **one turn at a time**, set `ShowSecondTurn=0`. Set `UseMapColor=0` to use your own waypoint and mission colors.
 
 ## Troubleshooting and limits
 
-- **No markers?** After loading a save, check `mods\ViceHook.log` for `RouteGuide 1.0` and `native race chevron and cylinder available`. Try a personal pin at least 30 m away while on foot. With the defaults, `foot, goal=created (1), native arrows=0` is expected. Counts include off-camera markers.
+- **No markers?** After loading a save, check `Vise.log` or `ViceHook.log` for `RouteGuide 1.0.1` and `native race chevron and cylinder available`. Try a personal pin at least 30 m away while on foot. With the defaults, `foot, goal=created (1), native arrows=0` is expected. Counts include off-camera markers.
 - **Beacon but no arrows?** Check the driver’s seat, the GPS road line and the distance to the next turn. Sparse GPS data can miss a turn or mark a bend. A character switch or an inactive gameplay camera can hide guidance.
 - **Gaps or overlaps?** The mod can move or skip arrows near obstacles and reserves 16 of the 64 marker slots for the game. Late-loading objects and missing road edges can still cause overlaps. Scenery and weather affect visibility. A distant beacon can appear in front of scenery.
 - **To uninstall**, close the game and remove only `RouteGuide.asi` and `RouteGuide.ini`. Restore any navigation settings you changed in other mods.

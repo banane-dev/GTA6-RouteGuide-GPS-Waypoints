@@ -1,6 +1,6 @@
 # RouteGuide · GPS-Pfeile und Wegpunkte für GTA VI
 
-[**Version 1.0 herunterladen (ZIP)**](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide-1.0-VODKA.zip) · [Nur ASI](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide.asi) · [RouteGuide.ini](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0/RouteGuide.ini) · [Versionshinweise](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/tag/v1.0)
+[**Version 1.0.1 herunterladen (ZIP)**](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide-1.0.1-VODKA.zip) · [Nur ASI](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide.asi) · [RouteGuide.ini](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/download/v1.0.1/RouteGuide.ini) · [Versionshinweise](https://github.com/banane-dev/GTA6-RouteGuide-GPS-Waypoints/releases/tag/v1.0.1)
 
 [English](../README.md) · [Français](Francais.md) · [Einstellungen](#einstellungen)
 
@@ -8,12 +8,15 @@
 
 ## Installation
 
-Für den **Story-Modus von GTA VI 1.0.2.1** unter Windows x64, Build **1794606036**, mit **VODKA** und **ViceHook**. Die Referenzversion von ViceHook ist 0.3.4. RouteGuide prüft den Spiel-Build beim Start. Nur für Einzelspieler.
+**GTA VI Story-Modus 1.0.2.1** für Windows x64 (Build 1794606036). Nur Einzelspieler. Verwende genau eine ViceHook-Variante.
 
-1. Spiel schließen und **RouteGuide-1.0-VODKA.zip** entpacken.
-2. `RouteGuide.asi` und `RouteGuide.ini` direkt in den VODKA-Ordner `mods` neben `ViceHook.dll` kopieren. Native Mods und ViceHook im Profil aktivieren.
-3. Gegen doppelte Pfeile in **DriveHUD** die Option **Route in world** ausschalten. Tacho und **Route in HUD** können aktiv bleiben. Bei **x3GPS** in `x3gps.ini` unter `[x3gps]` den Wert `arrows=0` setzen.
-4. Story-Modus starten. Zum Ausprobieren ein Ziel einige Straßen weiter hinter einer Abbiegung wählen.
+1. Schließe das Spiel und entpacke die ZIP-Datei.
+2. Kopiere `RouteGuide.asi` und `RouteGuide.ini` zusammen in **einen** Ordner.
+   - **VISE mit ViceHook-Brücke** — nutze `plugins` neben der EXE des Runners. Das gilt auch für VODKA Continued mit VISE. Bei LarpMoreBetter ist es meist `bin\plugins`.
+   - **Eigenständiges ViceHook** bei VODKA, larp oder einem kompatiblen Runner — aktiviere native Mods und nutze den aktiven `mods`-Ordner mit `ViceHook.dll`.
+3. Behalte beim Update deine INI. Starte das Spiel neu und lade den Story-Modus. Setze ein Ziel hinter einer Abzweigung. Bei doppelten Pfeilen schalte „Route in world“ in DriveHUD aus oder setze `arrows=0` in x3gps.ini.
+
+**Ladefehler 1114 oder 126?** Prüfe, ob der gewählte Loader ViceHook bereitstellt und die ASI nur einmal installiert ist. Prüfe nach dem Neustart `Vise.log` bei VISE oder `ViceHook.log` bei eigenständigem ViceHook.
 
 Bei einem Update genügt es, die ASI auszutauschen. Der Einzel-Download und die ASI im ZIP sind identisch. Fehlt die INI, verwendet RouteGuide die Standardwerte. Die Datei wird dabei nicht automatisch angelegt.
 
@@ -34,13 +37,13 @@ Die zweite Abbiegestelle erscheint schwächer als die erste. Je nach Tempo reich
 
 ## Einstellungen
 
-Schließe das Spiel und sichere `mods\RouteGuide.ini`. Ändere im Abschnitt `[RouteGuide]` die Werte hinter `=`, speichere die Datei und starte das Spiel neu. In [RouteGuide.ini](../src/RouteGuide.ini) findest du zu allen 13 Optionen englische Erklärungen, Standardwerte und zulässige Bereiche. Am Ende stehen Beispiele für dezente und gut sichtbare Markierungen.
+Schließe das Spiel und sichere `RouteGuide.ini`. Ändere im Abschnitt `[RouteGuide]` die Werte hinter `=`, speichere die Datei und starte das Spiel neu. In [RouteGuide.ini](../src/RouteGuide.ini) findest du zu allen 13 Optionen englische Erklärungen, Standardwerte und zulässige Bereiche. Am Ende stehen Beispiele für dezente und gut sichtbare Markierungen.
 
 Mit `ArrowSizePercent=75` und `BeaconWidthPercent=60` werden die Pfeile kleiner und die Säule schmaler. `ShowSecondTurn=0` zeigt nur die nächste Abbiegung. Für eigene Farben setzt du `UseMapColor=0` und gibst bei `WaypointColor` und `MissionColor` jeweils sechs Hexadezimalstellen ohne `#` ein. Das Spiel wählt den nächsten verfügbaren Farbton.
 
 ## Wenn etwas fehlt
 
-- Prüfe nach dem Laden eines Spielstands `mods\ViceHook.log` auf `RouteGuide 1.0` und `native race chevron and cylinder available`. Zu Fuß ist bei einem eigenen Wegpunkt ab 30 m Entfernung mit Standardeinstellungen der Eintrag `foot, goal=created (1), native arrows=0` zu erwarten.
+- Prüfe nach dem Laden eines Spielstands `Vise.log` oder `ViceHook.log` auf `RouteGuide 1.0.1` und `native race chevron and cylinder available`. Zu Fuß ist bei einem eigenen Wegpunkt ab 30 m Entfernung mit Standardeinstellungen der Eintrag `foot, goal=created (1), native arrows=0` zu erwarten.
 - Ohne verwertbare Straßendaten können Pfeile fehlen. Bei wenigen GPS-Punkten kann auch eine Kurve als Abbiegung erscheinen. Hindernisse und belegte Markerplätze begrenzen die Anzahl der Pfeile. Spät geladene Objekte können sie verdecken. Eine entfernte Säule kann vor der Kulisse erscheinen.
 - **Deinstallation** – Spiel schließen und nur `RouteGuide.asi` und `RouteGuide.ini` entfernen. Änderungen in anderen Navigationsmods bei Bedarf zurücksetzen.
 

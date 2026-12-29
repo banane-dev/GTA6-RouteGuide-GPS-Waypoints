@@ -31,7 +31,7 @@ static void run() {
 BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID terminating) {
     auto& hook = guide::app.hook;
     if (reason==DLL_PROCESS_ATTACH) {
-        if (!hook.attach()) return FALSE;
+        if (!hook.attach() || !modhost::sameProvider(hook.reg)) return FALSE;
         hook.reg(module,guide::run);
     } else if (reason==DLL_PROCESS_DETACH && !terminating && hook.unreg) {
         hook.unreg(module);
