@@ -1,0 +1,46 @@
+RouteGuide 1.0 | In-World GPS & Waypoints for GTA VI
+by banane-dev
+
+REQUIREMENTS
+GTA VI Story Mode 1.0.2.1, Windows x64, build 1794606036
+VODKA with native mods enabled and ViceHook (reference version 0.3.4)
+Single-player only. Keep the loader already installed in your mods folder.
+
+INSTALL
+1. Close the game. Extract RouteGuide-1.0-VODKA.zip.
+2. Copy RouteGuide.asi and RouteGuide.ini into VODKA's mods folder,
+   beside ViceHook.dll. Updating? Replace only the ASI to keep your INI.
+3. To avoid duplicate arrows, turn off Route in world in DriveHUD.
+   Its speedometer and Route in HUD can stay on. If you use x3GPS,
+   set arrows=0 under [x3gps] in x3gps.ini.
+4. Start Story Mode. Set a waypoint a few blocks away on the map.
+
+FIRST DRIVE
+Drive toward the next junction. Up to two turns can appear on a visible
+road route. Walk toward your waypoint to see the beacon on its own.
+The column fades as you approach. By default, the mod clears personal
+waypoints within 7 m horizontally and 3 m vertically when it can confirm
+arrival. Aircraft must land first. Mission objectives stay with the game.
+
+SETTINGS
+Close the game and back up mods\RouteGuide.ini. Edit the values after =
+under [RouteGuide]. Keep one entry per setting, then save and restart.
+The English comments in RouteGuide.ini explain all 13 options, including
+defaults, valid ranges and example combinations for different visibility.
+
+For smaller arrows, set ArrowSizePercent=75. To focus on one junction,
+set ShowSecondTurn=0. For custom colors, set UseMapColor=0 and enter six
+hex digits without # for WaypointColor and MissionColor.
+
+The standalone ASI uses the same defaults and creates no INI. To change
+them, copy the supplied RouteGuide.ini beside the ASI. When updating,
+keep your own INI and add any missing settings you want to change.
+
+CHECK OR REMOVE
+After loading a save, look for RouteGuide 1.0 in mods\ViceHook.log.
+To uninstall, close the game and remove only RouteGuide.asi and
+RouteGuide.ini. Restore any settings you changed in other navigation mods.
+
+Deutsch    docs/Deutsch.md
+Francais   docs/Francais.md
+Credits    README.md and NOTICES.txt
